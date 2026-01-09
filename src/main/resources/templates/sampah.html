@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <title>Manajemen Sampah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            padding: 8px;
+            width: 250px;
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #180cef;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ecf0f1;
+        }
+
+        a {
+            text-decoration: none;
+            color: #549f3e;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .chat-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+
+        #chatResult {
+            margin-top: 10px;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            min-height: 40px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <center><h1>Manajemen Sampah</h1></center>
+
+    <!-- FORM TAMBAH -->
+    <h3>Tambah Sampah</h3>
+    <form action="/sampah/tambah" method="post">
+        <label>Nama Sampah</label><br>
+        <input type="text" name="nama" required><br><br>
+
+        <label>Jenis Sampah</label><br>
+        <select name="jenis" required>
+            <option value="">-- Pilih Jenis Sampah --</option>
+            <option value="Organik">Organik</option>
+            <option value="Anorganik">Anorganik</option>
+            <option value="B3">B3</option>
+            <option value="Daur Ulang">Daur Ulang</option>
+        </select><br><br>
+
+        <button type="submit">Tambah</button>
+    </form>
+
+    <hr>
+
+    <!-- TABEL DATA -->
+    <h3>Daftar Sampah</h3>
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jenis</th>
+            <th>Aksi</th>
+        </tr>
+
+        <tr th:each="sampah, stat : ${listSampah}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${sampah.nama}"></td>
+            <td th:text="${sampah.jenis}"></td>
+            <td>
+                <a th:href="@{/sampah/edit/{id}(id=${sampah.id})}">Edit</a> |
+                <a th:href="@{/sampah/hapus/{id}(id=${sampah.id})}"
+                   onclick="return confirm('Yakin hapus?')">Hapus</a>
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <!-- CHATBOT -->
+    <h2>🤖 Chatbot Manajemen Sampah</h2>
+
+    <div class="chat-box">
+        <form id="chatForm">
+            <input type="text" id="userMessage"
+                   placeholder="Tanya tentang pengelolaan sampah..."
+                   style="width:70%" required>
+            <button type="submit">Kirim</button>
+        </form>
+
+        <div id="chatResult"></div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("chatForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const message = document.getElementById("userMessage").value;
+    const resultDiv = document.getElementById("chatResult");
+
+    resultDiv.innerHTML = "⏳ Mengetik...";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+        resultDiv.innerHTML = "🤖 " + data.reply;
+    } catch (error) {
+        resultDiv.innerHTML = "❌ Terjadi kesalahan pada chatbot";
+    }
+});
+</script>
+
+</body>
+</html>

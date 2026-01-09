@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Sampah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            border: none;
+            color: white;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .back {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #555;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Data Sampah</h1>
+
+    <form action="/sampah/update" method="post">
+        <!-- ID TIDAK DIUBAH -->
+        <input type="hidden" name="id" th:value="${sampah.id}">
+
+        <label>Nama Sampah</label>
+        <input type="text" name="nama" th:value="${sampah.nama}" required>
+
+        <label>Jenis Sampah</label>
+        <select name="jenis" required>
+            <option th:selected="${sampah.jenis == 'Organik'}">Organik</option>
+            <option th:selected="${sampah.jenis == 'Anorganik'}">Anorganik</option>
+            <option th:selected="${sampah.jenis == 'B3'}">B3</option>
+            <option th:selected="${sampah.jenis == 'Daur Ulang'}">Daur Ulang</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <a href="/sampah" class="back">← Kembali ke Manajemen Sampah</a>
+
+</div>
+
+</body>
+</html>
